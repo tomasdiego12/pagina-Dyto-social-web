@@ -1,0 +1,232 @@
+/* ═══════════════════════════════════════════
+QUIENESSOMOS.CSS — Sección Quiénes somos
+═══════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+1. LAYOUT GENERAL
+Misma lógica que el Hero: grid de 2 columnas
+padding generoso para dar aire visual
+───────────────────────────────────────── */
+.quienes {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+    padding: 8rem 7vw;
+    background: var(--color-bg);
+}
+
+/* ─────────────────────────────────────────
+   2. COLUMNA IZQUIERDA — Foto
+───────────────────────────────────────── */
+.quienes-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Wrapper con position relative para que
+   la tarjeta flotante se posicione sobre la foto */
+.quienes-foto-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+}
+
+/* Placeholder gris hasta tener la foto real
+   aspect-ratio: 3/4 = formato retrato, ideal para fotos de personas */
+.quienes-foto-placeholder {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: var(--color-cream);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-subtitle);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-earth);
+    letter-spacing: 0.1em;
+}
+
+/* Cuando llegue la foto real, esta clase la estiliza */
+.quienes-foto {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Tarjeta flotante sobre la foto
+   position: absolute la saca del flujo normal
+   y la posiciona relativa al .quienes-foto-wrapper */
+.quienes-float-card {
+    position:absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--color-black);
+    color: var(--color-bg);
+    padding: 1.25rem 1.5rem;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 8px 32px rgba(10, 10, 10, 0.15);
+}
+
+/* Número grande en Playfair — mismo estilo que stat-number del Hero */
+.quienes-float-number {
+    font-family: var(--font-title);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-bg);
+}
+
+/* Label pequeño en italic */
+.quienes-float-label {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--color-rose);
+    max-width: 100px;
+    line-height: 1.4;
+}
+
+/* ─────────────────────────────────────────
+   3. COLUMNA DERECHA — Texto
+───────────────────────────────────────── */
+.quienes-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+/* Etiqueta pequeña — igual que hero-eyebrow */
+.quienes-eyebrow {
+    font-family: var(--font-subtitle);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-rose);
+}
+
+/* Título — Playfair con em en cursiva color tierra */
+.quienes-title {
+    font-family: var(--font-title);
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--color-black);
+}
+
+.quienes-title em {
+    font-style: italic;
+    color: var(--color-earth);
+}
+
+/* Bio — Light 300 Italic, mismo estilo que hero-desc */
+.quienes-bio {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--color-earth);
+    max-width: 460px;
+}
+
+/* ─────────────────────────────────────────
+   4. LISTA DE VALORES
+   Sin bullets nativos del ul
+   Cada item tiene ícono SVG + texto
+───────────────────────────────────────── */
+.quienes-valores {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+}
+
+/* Cada item: ícono a la izquierda, texto a la derecha */
+.quienes-valor-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* Ícono en círculo crema
+   flex-shrink: 0 evita que se achique si el texto es largo */
+.quienes-valor-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px; /* mismo que flex-shrink: 0 pero más explícito */
+    background: var(--color-cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-earth);
+}
+
+/* Título del valor en negrita */
+.quienes-valor-item strong {
+    font-family: var(--font-subtitle);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-black);
+    display: block;
+    margin-bottom: 3px;
+}
+
+/* Descripción del valor */
+.quienes-valor-item p {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--color-earth);
+}
+
+/* ─────────────────────────────────────────
+   5. RESPONSIVE — mobile
+   Las 2 columnas pasan a 1 columna
+───────────────────────────────────────── */
+@media (max-width: 900px) {
+    .quienes {
+        grid-template-columns: 1fr;
+        padding: 5rem 6vw;
+        gap: 3rem;
+    }
+
+    /* En mobile la foto no necesita ser tan grande */
+    .quienes-foto-wrapper {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    /* La tarjeta flotante se achica un poco */
+    .quienes-float-card {
+        bottom: -1rem;
+        right: -1rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .quienes-right {
+        align-items: center;
+        text-align: center;
+    }
+
+    .quienes-bio { max-width: 100%; }
+
+    /* En mobile los items de valores se alinean al centro */
+    .quienes-valor-item {
+        text-align: left;
+        /* texto left aunque el contenedor esté centrado */
+    }
+}

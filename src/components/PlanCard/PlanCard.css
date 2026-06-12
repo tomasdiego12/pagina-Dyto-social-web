@@ -1,0 +1,276 @@
+/* ═══════════════════════════════════════════
+   PLANCARD.CSS — Tarjeta de plan
+═══════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────
+   1. CARD PRINCIPAL
+   cursor pointer indica que es clickeable
+───────────────────────────────────────── */
+.plan-card {
+    background: var(--color-bg);
+    border: 1px solid rgba(197, 157, 155, 0.3);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    position: relative;
+}
+
+.plan-card:hover {
+    border-color: var(--color-rose);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(197, 157, 155, 0.15);
+}
+
+/* Card destacada — borde más pronunciado */
+.plan-card--featured {
+    border: 2px solid var(--color-rose);
+    background: var(--color-cream);
+}
+
+
+/* ─────────────────────────────────────────
+   2. BADGE RECOMENDADO
+───────────────────────────────────────── */
+.plan-card__badge {
+    font-family: var(--font-subtitle);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-earth);
+    background: rgba(197, 157, 155, 0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+
+/* ─────────────────────────────────────────
+   3. ÍCONO
+───────────────────────────────────────── */
+.plan-card__icon {
+    color: var(--color-earth);
+    margin-bottom: 4px;
+}
+
+
+/* ─────────────────────────────────────────
+   4. TEXTOS DE LA CARD
+───────────────────────────────────────── */
+.plan-card__nombre {
+    font-family: var(--font-title);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-black);
+    line-height: 1.2;
+}
+
+.plan-card__desc {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--color-earth);
+}
+
+/* Texto "Ver plan" con flecha */
+.plan-card__ver {
+    font-family: var(--font-subtitle);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--color-earth);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 0.5rem;
+    transition: gap 0.25s, color 0.25s;
+}
+
+.plan-card:hover .plan-card__ver {
+    gap: 10px;
+    color: var(--color-black);
+}
+
+
+/* ─────────────────────────────────────────
+   5. OVERLAY DEL MODAL
+   Fondo oscuro semitransparente
+   En mobile cubre toda la pantalla
+───────────────────────────────────────── */
+.plan-modal__overlay {
+    position: fixed;
+    inset: 0;
+    /* inset: 0 = top:0, right:0, bottom:0, left:0 */
+    background: rgba(10, 10, 10, 0.5);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Animación de entrada */
+    animation: overlayIn 0.25s ease forwards;
+}
+
+@keyframes overlayIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+
+/* ─────────────────────────────────────────
+   6. MODAL — DESKTOP
+   Aparece centrado en pantalla
+───────────────────────────────────────── */
+.plan-modal {
+    background: var(--color-bg);
+    border-radius: 16px;
+    padding: 2rem;
+    width: min(420px, 90vw);
+    /* min() toma el valor más chico:
+       420px en desktop, 90% del viewport en mobile */
+    box-shadow: 0 24px 64px rgba(10, 10, 10, 0.15);
+    animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+/* ─────────────────────────────────────────
+   7. CONTENIDO DEL MODAL
+───────────────────────────────────────── */
+.plan-modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.plan-modal__nombre {
+    font-family: var(--font-title);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--color-black);
+    line-height: 1.2;
+}
+
+.plan-modal__close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-earth);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.plan-modal__close:hover { color: var(--color-black); }
+
+/* Lista de items con tildes */
+.plan-modal__items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.plan-modal__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-subtitle);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-black);
+}
+
+/* El tilde SVG en color rose */
+.plan-modal__item svg {
+    color: var(--color-rose);
+    flex-shrink: 0;
+    /* flex-shrink: 0 evita que el ícono se achique */
+}
+
+/* Precio grande */
+.plan-modal__precio {
+    font-family: var(--font-title);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--color-black);
+    margin-bottom: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(197, 157, 155, 0.25);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.plan-modal__precio span {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--color-earth);
+}
+
+/* Botón CTA */
+.plan-modal__cta {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-subtitle);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-bg);
+    background: var(--color-black);
+    padding: 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.plan-modal__cta:hover { background: var(--color-earth); }
+
+
+/* ─────────────────────────────────────────
+   8. MOBILE — BOTTOM SHEET
+   En pantallas pequeñas el modal sube desde abajo
+   Ocupa todo el ancho y se ancla al fondo
+───────────────────────────────────────── */
+@media (max-width: 600px) {
+
+    /* El overlay alinea el modal al fondo en mobile */
+    .plan-modal__overlay {
+        align-items: flex-end;
+        /* flex-end empuja el modal hacia abajo */
+    }
+
+    .plan-modal {
+        width: 100%;
+        border-radius: 20px 20px 0 0;
+        /* Solo esquinas superiores redondeadas — estilo bottom sheet */
+        padding: 1.5rem 1.5rem 2.5rem;
+        /* padding-bottom extra para el home indicator en iPhone */
+        animation: sheetIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* El bottom sheet sube desde abajo en lugar de aparecer desde el centro */
+    @keyframes sheetIn {
+        from { transform: translateY(100%); }
+        to   { transform: translateY(0); }
+    }
+}

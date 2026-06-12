@@ -1,0 +1,276 @@
+/* ═══════════════════════════════════════════
+   GESTIONREDES.CSS — Sección Gestión de Redes
+═══════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+   1. CONTENEDOR GENERAL
+   Fondo crema alternado para separar visualmente
+   del QuienesSomos que tiene el mismo fondo
+───────────────────────────────────────── */
+.gestion {
+    background: var(--color-cream);
+    padding: 8rem 7vw;
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+}
+
+/* ─────────────────────────────────────────
+   2. BLOQUE 1 — INTRODUCCIÓN
+   Centrado, texto grande
+───────────────────────────────────────── */
+.gestion-intro {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.gestion-eyebrow {
+    font-family: var(--font-subtitle);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-rose);
+}
+
+.gestion-title {
+    font-family: var(--font-title);
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--color-black);
+}
+
+.gestion-title em {
+    font-style: italic;
+    color: var(--color-earth);
+}
+
+.gestion-desc {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.75;
+    color: var(--color-earth);
+}
+
+/* ─────────────────────────────────────────
+   3. BLOQUE 2 — OPTIMIZACIÓN DE PERFIL
+───────────────────────────────────────── */
+.gestion-optimizacion {
+    background: var(--color-bg);
+    border-radius: 20px;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* Header: texto a la izquierda, precio a la derecha */
+.gestion-opt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.gestion-opt-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 520px;
+}
+
+.gestion-opt-title {
+    font-family: var(--font-title);
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 500;
+    color: var(--color-black);
+    line-height: 1.15;
+}
+
+.gestion-opt-desc {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.75;
+    color: var(--color-earth);
+}
+
+/*Precio Destacado*/
+.gestion-opt-precio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.gestion-opt-precio-valor {
+    font-family: var(--font-title);
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--color-black);
+    line-height: 1;
+}
+
+.gestion-opt-precio-label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-style: italic;
+    color: var(--color-earth);
+    letter-spacing: 0.06em;
+}
+
+/*Grid de 6 items - 3 columnas en desktop*/
+.gestion-opt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/*Cada item: icono + texto*/
+.gestion-opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+/*Circulo con title*/
+.gestion-opt-icon {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    background: rgba(197,15,155,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-rose);
+    margin-top: 2px;
+}
+
+.gestion-opt-item-titulo {
+    font-family: var(--font-subtitle);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-black);
+    display: block;
+    margin-bottom: 3px;
+}
+
+.gestion-opt-item-desc {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--color-earth);
+}
+
+/*CTA de optimizacion - centrado*/
+.gestion-opt-cta {
+    align-self: flex-start;
+}
+
+/* ─────────────────────────────────────────
+   4. BLOQUE 3 — PLANES
+───────────────────────────────────────── */
+.gestion-planes {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.gestion-planes-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.gestion-planes-title {
+    font-family: var(--font-title);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--color-black);
+}
+
+.gestion-planes-title em {
+    font-style: italic;
+    color: var(--color-earth);
+}
+
+/*Grid de 3 cards*/
+.gestion-planes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/*Nota al pie*/
+.gestion-planes-nota {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--color-earth);
+    text-align: center;
+}
+
+.gestion-planes-nota a {
+    color: var(--color-black);
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ─────────────────────────────────────────
+   5. RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 900px) {
+    .gestion {
+        padding: 5rem 6vw;
+        gap: 4rem;
+    }
+
+    /* Optimización: 2 columnas en tablet */
+    .gestion-opt-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Header de optimización apilado */
+    .gestion-opt-header {
+        flex-direction: column;
+    }
+
+    .gestion-opt-precio {
+        align-items: flex-start;
+    }
+
+    /* Planes: 1 columna en tablet */
+    .gestion-planes-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .gestion-optimizacion {
+        padding: 2rem 1.5rem;
+    }
+
+    /* Optimización: 1 columna en mobile */
+    .gestion-opt-grid {
+        grid-template-columns: 1fr;
+    }
+}

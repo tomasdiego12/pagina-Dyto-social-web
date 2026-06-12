@@ -1,0 +1,46 @@
+:root {
+--color-black: #0a0a0a;
+--color-rose: #c59d9b;
+--color-cream: #f3f2ee;
+--color-earth: #91766d;
+--color-bg: #f6ece3;
+--font-title: 'Playfair Display', serif;
+--font-subtitle: 'Plus Jakarta Sans', sans-serif;
+--font-body: 'Plus Jakarta Sans', sans-serif;
+--nav-h: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-style: italic;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-title);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.subtitulo {
+  font-family: var(--font-subtitle);
+  font-weight: 400;
+  font-style: normal;
+}
+
+button, a {
+  font-style: normal;
+}
+
+
+.dev-placeholder {
+  padding-top: 80px;
+  padding-left: 5vw;
+}

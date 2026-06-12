@@ -1,0 +1,235 @@
+/* ═══════════════════════════════════════════
+   NAVBAR.CSS — Navegación principal DYTO Social
+═══════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────
+   1. CONTENEDOR PRINCIPAL
+   position: fixed — siempre visible al hacer scroll
+   z-index: 100 — siempre encima de todo
+───────────────────────────────────────── */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--nav-h);
+    padding: 0 5vw;
+    background: transparent;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Efecto frosted glass al hacer scroll */
+.navbar--scrolled {
+    background: rgba(246, 236, 227, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(145, 118, 109, 0.15);
+}
+
+
+/* ─────────────────────────────────────────
+   2. LOGO
+───────────────────────────────────────── */
+.navbar-logo {
+    display: flex;
+    align-items: center;
+}
+
+/* height fijo, width auto — mantiene proporciones sin deformar */
+.navbar-logo-img {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+}
+
+
+/* ─────────────────────────────────────────
+   3. MENÚ DESKTOP
+   Se oculta en mobile con media query
+───────────────────────────────────────── */
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+}
+
+
+/* ─────────────────────────────────────────
+   4. LINKS NORMALES
+───────────────────────────────────────── */
+.nav-link {
+    font-family: var(--font-subtitle);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--color-black);
+    text-decoration: none;
+    transition: color 0.25s;
+}
+
+.nav-link:hover {
+    color: var(--color-earth);
+}
+
+
+/* ─────────────────────────────────────────
+   5. BOTÓN CTA — "Hablemos"
+───────────────────────────────────────── */
+.nav-cta {
+    font-family: var(--font-subtitle);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-bg);
+    background: var(--color-black);
+    padding: 10px 22px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.nav-cta:hover {
+    background: var(--color-earth);
+    color: var(--color-bg);
+}
+
+
+/* ─────────────────────────────────────────
+   6. BURGER BUTTON
+   Solo visible en mobile
+   3 líneas que se animan en X cuando está abierto
+───────────────────────────────────────── */
+.navbar-burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 101;
+}
+
+/* Cada línea del burger */
+.burger-line {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--color-black);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animación a X cuando está abierto */
+.navbar-burger--open .burger-line:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+}
+.navbar-burger--open .burger-line:nth-child(2) {
+    opacity: 0;
+}
+.navbar-burger--open .burger-line:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+}
+
+
+/* ─────────────────────────────────────────
+   7. MENÚ MOBILE
+   Panel que cubre la pantalla debajo del navbar
+   Se muestra con la clase --open
+───────────────────────────────────────── */
+.navbar-mobile {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0; right: 0; bottom: 0;
+    background: rgba(246, 236, 227, 0.98);
+    backdrop-filter: blur(16px);
+    z-index: 99;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
+}
+
+/* Cuando está abierto — aparece y baja */
+.navbar-mobile--open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.navbar-mobile-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem 5vw;
+    gap: 0;
+}
+
+/* Links del menú mobile */
+.mobile-link {
+    font-family: var(--font-subtitle);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--color-black);
+    text-decoration: none;
+    display: block;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(197, 157, 155, 0.2);
+    transition: color 0.25s;
+}
+
+.mobile-link:hover {
+    color: var(--color-earth);
+}
+
+/* CTA mobile */
+.mobile-cta {
+    font-family: var(--font-subtitle);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-bg);
+    background: var(--color-black);
+    text-decoration: none;
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 2px;
+    margin-top: 1.5rem;
+    transition: background 0.3s ease;
+}
+
+.mobile-cta:hover {
+    background: var(--color-earth);
+}
+
+
+/* ─────────────────────────────────────────
+   8. RESPONSIVE
+   En mobile oculta el menú desktop
+   y muestra el burger y el menú mobile
+───────────────────────────────────────── */
+@media (max-width: 900px) {
+    /* Oculta menú desktop */
+    .navbar-menu {
+        display: none;
+    }
+
+    /* Muestra el burger */
+    .navbar-burger {
+        display: flex;
+    }
+
+    /* Muestra el panel mobile */
+    .navbar-mobile {
+        display: block;
+    }
+}
